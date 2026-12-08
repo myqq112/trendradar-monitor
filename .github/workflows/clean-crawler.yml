@@ -6,9 +6,14 @@ name: Check In
 # 📌 操作方法 / How to use:
 #   1. 点击 "Run workflow" 按钮 / Click "Run workflow" button
 #   2. 每 7 天内至少运行一次 / Run at least once every 7 days
+#   3. 已配置每周一自动签到（北京时间周一 09:00）/ Auto check-in every Monday 09:00 Beijing time
 
 on:
   workflow_dispatch:
+  schedule:
+    # 每周一自动签到，重置 7 天计时器（UTC 时间，01:00 = 北京时间周一 09:00）
+    # GitHub Actions cron 使用 UTC；避开整点高峰，随机性延迟几分钟属正常
+    - cron: "17 1 * * 1"
 
 jobs:
   del_runs:
